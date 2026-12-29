@@ -118,3 +118,30 @@ the code easy to understand and maintain.
 - Added 19 severity-specific tests.
 - All 129 tests passed.
 - Ruff linting and formatting checks passed.
+
+## Stage 1 - Event Fingerprinting
+
+- Normalize messages using regular expressions.
+- Replace changing numbers, UUIDs and timestamps.
+- Preserve structured error codes.
+- Generate stable fingerprints using SHA-256.
+- Include service, environment and event type.
+- Generate fingerprints automatically in the Event model.
+- Preserve individual event IDs for tracking.
+
+### Design Decision
+
+Use regex and SHA-256 to keep fingerprint generation
+simple without adding external dependencies.
+
+### Limitations
+
+- Meaningful numbers may also be normalized.
+- Matching fingerprints do not confirm the same incident.
+- Comparison with Drain3 and dataset evaluation are pending.
+
+### Testing
+
+- Added 14 fingerprinting tests.
+- All 143 tests passed.
+- Ruff linting and formatting checks passed.

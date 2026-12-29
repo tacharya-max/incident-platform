@@ -105,7 +105,8 @@ def test_optional_fields():
     event = create_event()
 
     assert event.trace_id is None
-    assert event.fingerprint is None
+    assert event.fingerprint is not None
+    assert len(event.fingerprint) == 64
     assert event.metadata == {}
 
 

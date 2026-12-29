@@ -4,6 +4,7 @@ from enum import StrEnum
 from typing import Any
 from uuid import uuid4
 
+from core.fingerprints import generate_fingerprint
 from core.severity import normalize_severity
 from core.timestamps import normalize_timestamp
 
@@ -79,3 +80,9 @@ class Event:
         self.event_time = normalize_timestamp(self.event_time)
         self.received_time = normalize_timestamp(self.received_time)
         self.severity = normalize_severity(self.severity)
+        self.fingerprint = generate_fingerprint(
+            service=self.service,
+            environment=self.environment,
+            event_type=self.event_type.value,
+            message=self.message,
+        )
