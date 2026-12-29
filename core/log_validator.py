@@ -5,9 +5,7 @@ def validate_log(log):
     if not isinstance(log, dict):
         return False
 
-    required_fields = [
-        "timestamp", "service", "level", "message"
-    ]
+    required_fields = ["timestamp", "service", "level", "message"]
 
     for field in required_fields:
         if not isinstance(log.get(field), str):
