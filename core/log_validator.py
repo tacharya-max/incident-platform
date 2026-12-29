@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from core.severity import normalize_severity
+
 
 def validate_log(log):
     if not isinstance(log, dict):
@@ -14,16 +16,15 @@ def validate_log(log):
         if not log[field].strip():
             return False
 
-    if log["level"] not in ["INFO", "WARNING", "ERROR", "DEBUG", "CRITICAL"]:
-        return False
-
     try:
+        normalize_severity(log["level"])
+
         timestamp = datetime.fromisoformat(log["timestamp"])
 
-        if timestamp.tzinfo is None:
+        if timestamp.utcoffset() is None:
             return False
 
-    except ValueError:
+    except (TypeError, ValueError):
         return False
 
     return True

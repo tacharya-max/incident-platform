@@ -98,3 +98,23 @@ incorrect assumptions about clock skew.
 - Added 14 timestamp-specific tests.
 - All 110 tests passed.
 - Ruff linting and formatting checks passed.
+
+## Stage 1 - Severity Mapping
+
+- Convert different severity values into a common format.
+- Support DEBUG, INFO, WARNING, ERROR and CRITICAL.
+- Handle lowercase values, aliases and extra spaces.
+- Reject unknown severity values.
+- Normalize severity automatically in the Event model.
+- Reuse the same validation logic in the log validator.
+
+### Design Decision
+
+Use a simple dictionary for severity mapping to keep
+the code easy to understand and maintain.
+
+### Testing
+
+- Added 19 severity-specific tests.
+- All 129 tests passed.
+- Ruff linting and formatting checks passed.
