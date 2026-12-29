@@ -1,0 +1,10 @@
+{
+    "gateway": ["orders", "users", "search"],
+    "orders": ["payments", "stock", "email"],
+    "payments": ["database"],
+    "stock": ["database"],
+    "users": ["database"],
+    "email": ["database"],
+    "search": ["database"],
+    "database": []
+}
