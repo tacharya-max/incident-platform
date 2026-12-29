@@ -39,3 +39,39 @@ flowchart LR
 
 Incident correlation, FastAPI, PySpark, GenAI, RAG,
 AI Agents and MCP will be added in later stages.
+
+
+## Stage 1 - Event Ingestion
+
+All incoming events are converted into a common Event model.
+
+Supported inputs:
+- JSON logs
+- Plain text logs
+- Metrics
+- Alerts
+- Deployments
+
+### Processing Flow
+
+Input File -> Event Reader -> Parser -> Event Model
+
+Invalid records are saved separately with their line
+number and rejection reason.
+
+### Design Decisions
+
+- Use dataclasses to keep the event model lightweight.
+- Use common parsing functions to avoid duplicate logic.
+- Use generators to process large files without loading
+  the entire file into memory.
+- Preserve invalid records for debugging.
+- Keep timestamp normalization, severity mapping and
+  fingerprinting separate from parsing.
+
+### Testing
+
+- 96 unit tests passed.
+- Integration test: 9 input records, 8 valid events
+  and 1 rejected event.
+- Ruff linting and formatting checks passed.
