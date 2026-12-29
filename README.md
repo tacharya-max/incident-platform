@@ -30,7 +30,6 @@ Stage 0 - Git & Basics
 ```bash
 git clone https://github.com/tacharya-max/incident-platform.git
 cd incident-platform
-git switch feature/1-simulator
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
