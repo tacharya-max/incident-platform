@@ -145,3 +145,35 @@ simple without adding external dependencies.
 - Added 14 fingerprinting tests.
 - All 143 tests passed.
 - Ruff linting and formatting checks passed.
+
+## Stage 1 - Incident Correlation Engine
+
+### Implementation
+
+- Group related events using fingerprint, trace ID, service, time window and service dependencies.
+- Use a configurable five-minute fixed correlation window.
+- Select the strongest matching rule when multiple incidents match.
+- Store the reason for joining each event.
+- Prevent duplicate event IDs and cross-environment grouping.
+- Exclude normal logs from incident creation.
+- Identify a possible first failing service using error signals and service dependencies.
+
+### Design Decisions
+
+- Used simple rule-based correlation without external libraries.
+- Sorted events by event time and ID to handle unordered input.
+- Used the existing dependency map instead of maintaining duplicate configurations.
+- Return an unknown first failing service when multiple candidates exist.
+
+### Limitations
+
+- Dependency matching does not confirm the root cause.
+- Independent failures within the same time window may be grouped incorrectly.
+- Equal-priority matches select the first eligible incident.
+- Growing-window comparison and dataset-level accuracy evaluation are pending.
+
+### Validation
+
+- Tested correlation rules, duplicate events, time boundaries, environment isolation and unordered events.
+- Successfully grouped 63 synthetic related events into one incident.
+- Verified code quality using Ruff and pytest.
