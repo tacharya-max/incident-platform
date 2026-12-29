@@ -75,3 +75,26 @@ number and rejection reason.
 - Integration test: 9 input records, 8 valid events
   and 1 rejected event.
 - Ruff linting and formatting checks passed.
+
+
+## Stage 1 - Timestamp Normalization
+
+- Convert event and received timestamps to UTC.
+- Preserve the original event timestamp.
+- Reject timestamps without timezone information.
+- Calculate the difference between event and received time.
+- Flag suspicious future timestamps using a configurable
+  tolerance of 60 seconds.
+- Support clock correction using a known service offset.
+
+### Design Decision
+
+Do not automatically correct timestamps based on arrival
+delay because network delays and late events can produce
+incorrect assumptions about clock skew.
+
+### Testing
+
+- Added 14 timestamp-specific tests.
+- All 110 tests passed.
+- Ruff linting and formatting checks passed.

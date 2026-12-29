@@ -4,6 +4,8 @@ from enum import StrEnum
 from typing import Any
 from uuid import uuid4
 
+from core.timestamps import normalize_timestamp
+
 
 class EventType(StrEnum):
     LOG = "log"
@@ -27,6 +29,7 @@ class Event:
     trace_id: str | None = None
     fingerprint: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
+    original_event_time: datetime = field(init=False)
 
     def __post_init__(self) -> None:
         required_fields = (
@@ -70,3 +73,7 @@ class Event:
 
         if not isinstance(self.metadata, dict):
             raise TypeError("metadata must be a dictionary")
+
+        self.original_event_time = self.event_time
+        self.event_time = normalize_timestamp(self.event_time)
+        self.received_time = normalize_timestamp(self.received_time)
