@@ -207,3 +207,31 @@ simple without adding external dependencies.
 - 19 incident state machine tests passed.
 - All 185 project tests passed.
 - Ruff linting and formatting checks passed.
+
+## Stage 1 - Simulator Repair Actions
+
+### Implementation
+
+- Implemented simulated service state with input validation.
+- Implemented restart, rollback, add capacity and clear queue.
+- Recorded before and after states for each repair action.
+- Included UTC timestamps in action results.
+- Handled invalid inputs and unavailable rollback versions.
+
+### Design Decisions
+
+- Used dataclasses to represent service state and action results.
+- Used separate functions for each repair action.
+- Used a common helper to avoid duplicate result creation.
+- Kept all repair actions limited to simulated services.
+
+### Limitations
+
+- Service state is currently stored in memory.
+- Repair actions do not confirm service recovery.
+- Approval enforcement and health verification are pending.
+
+### Validation
+
+- 29 repair action tests passed.
+- All 214 project tests passed.
