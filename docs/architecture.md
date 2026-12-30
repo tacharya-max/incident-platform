@@ -177,3 +177,33 @@ simple without adding external dependencies.
 - Tested correlation rules, duplicate events, time boundaries, environment isolation and unordered events.
 - Successfully grouped 63 synthetic related events into one incident.
 - Verified code quality using Ruff and pytest.
+
+## Stage 1 - Incident State Machine
+
+### Implementation
+
+- Defined eight incident lifecycle states.
+- Implemented allowed status transitions.
+- Rejected invalid transitions and empty reasons.
+- Recorded status change history with UTC timestamps.
+- Supported human escalation and investigation retry.
+- Prevented direct public status assignment.
+
+### Design Decisions
+
+- Used StrEnum to maintain consistent incident statuses.
+- Used a dictionary and sets to keep transition rules simple.
+- Kept transition rules separate from the incident model.
+- Used immutable records for status change history.
+
+### Limitations
+
+- Status history is currently stored in memory.
+- Actual approval and health check verification will
+  be implemented in later stages.
+
+### Validation
+
+- 19 incident state machine tests passed.
+- All 185 project tests passed.
+- Ruff linting and formatting checks passed.
