@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -6,7 +7,11 @@ from uuid import uuid4
 
 from core.fingerprints import generate_fingerprint
 from core.severity import normalize_severity
-from core.timestamps import normalize_timestamp
+from core.timestamps import (
+    correct_clock_offset,
+    has_suspicious_clock_skew,
+    normalize_timestamp,
+)
 
 
 class EventType(StrEnum):
@@ -31,7 +36,10 @@ class Event:
     trace_id: str | None = None
     fingerprint: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
+
+    clock_offset_seconds: float = 0
     original_event_time: datetime = field(init=False)
+    clock_skew_detected: bool = field(init=False)
 
     def __post_init__(self) -> None:
         required_fields = (
@@ -76,10 +84,30 @@ class Event:
         if not isinstance(self.metadata, dict):
             raise TypeError("metadata must be a dictionary")
 
+        if (
+            isinstance(self.clock_offset_seconds, bool)
+            or not isinstance(self.clock_offset_seconds, (int, float))
+            or not math.isfinite(self.clock_offset_seconds)
+        ):
+            raise ValueError("Clock offset must be a finite number")
+
         self.original_event_time = self.event_time
+
         self.event_time = normalize_timestamp(self.event_time)
         self.received_time = normalize_timestamp(self.received_time)
+
+        self.clock_skew_detected = has_suspicious_clock_skew(
+            self.event_time,
+            self.received_time,
+        )
+
+        self.event_time = correct_clock_offset(
+            self.event_time,
+            self.clock_offset_seconds,
+        )
+
         self.severity = normalize_severity(self.severity)
+
         self.fingerprint = generate_fingerprint(
             service=self.service,
             environment=self.environment,

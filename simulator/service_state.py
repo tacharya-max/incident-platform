@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 
 
@@ -10,6 +11,8 @@ class ServiceState:
     capacity: int = 100
     queue_size: int = 0
     restart_count: int = 0
+    error_rate: float = 0.0
+    response_time_ms: float = 100.0
 
     def __post_init__(self) -> None:
         for name in ("name", "version"):
@@ -38,3 +41,15 @@ class ServiceState:
 
         if self.capacity == 0:
             raise ValueError("Capacity must be positive")
+
+        for name in ("error_rate", "response_time_ms"):
+            value = getattr(self, name)
+
+            if type(value) not in (int, float):
+                raise TypeError(f"{name} must be a number")
+
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(f"{name} must be a finite non-negative number")
+
+        if self.error_rate > 100:
+            raise ValueError("Error rate cannot exceed 100 percent")

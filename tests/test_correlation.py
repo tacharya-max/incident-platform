@@ -263,3 +263,110 @@ def test_incident_requires_join_reason():
 
     with pytest.raises(ValueError):
         incident.add_event(event, "")
+
+
+def test_fixed_vs_growing_window():
+    events = [create_event(minute=minute) for minute in [0, 4, 8, 12, 16]]
+
+    fixed = correlate_events(events, window_mode="fixed")
+    growing = correlate_events(events, window_mode="growing")
+
+    assert len(fixed) == 3
+    assert len(growing) == 1
+    assert len(growing[0].events) == 5
+
+
+def test_growing_window_breaks_after_gap():
+    events = [create_event(minute=minute) for minute in [0, 4, 10]]
+
+    incidents = correlate_events(
+        events,
+        window_mode="growing",
+    )
+
+    assert len(incidents) == 2
+
+
+def test_growing_window_max_duration():
+    events = [create_event(minute=minute) for minute in range(0, 41, 5)]
+
+    incidents = correlate_events(
+        events,
+        window_mode="growing",
+        max_duration_minutes=30,
+    )
+
+    assert len(incidents) == 2
+    assert len(incidents[0].events) == 7
+    assert len(incidents[1].events) == 2
+
+
+def test_growing_window_unrelated_services():
+    events = [
+        create_event(service="payments", minute=0),
+        create_event(service="email", minute=4),
+    ]
+
+    incidents = correlate_events(
+        events,
+        window_mode="growing",
+    )
+
+    assert len(incidents) == 2
+
+
+def test_growing_window_different_environments():
+    events = [
+        create_event(environment="production"),
+        create_event(environment="development", minute=4),
+    ]
+
+    incidents = correlate_events(
+        events,
+        window_mode="growing",
+    )
+
+    assert len(incidents) == 2
+
+
+def test_growing_window_unordered_events():
+    events = [create_event(minute=minute) for minute in [0, 4, 8, 12]]
+
+    ordered = correlate_events(
+        events,
+        window_mode="growing",
+    )
+
+    unordered = correlate_events(
+        reversed(events),
+        window_mode="growing",
+    )
+
+    assert len(ordered) == len(unordered) == 1
+    assert ordered[0].join_reasons == unordered[0].join_reasons
+
+
+@pytest.mark.parametrize("mode", ["unknown", "", None])
+def test_invalid_window_mode(mode):
+    with pytest.raises(ValueError):
+        correlate_events([], window_mode=mode)
+
+
+@pytest.mark.parametrize("duration", [0, -1, True, 2.5])
+def test_invalid_max_duration(duration):
+    with pytest.raises(ValueError):
+        correlate_events(
+            [],
+            window_mode="growing",
+            max_duration_minutes=duration,
+        )
+
+
+def test_max_duration_smaller_than_window():
+    with pytest.raises(ValueError):
+        correlate_events(
+            [],
+            window_minutes=5,
+            window_mode="growing",
+            max_duration_minutes=3,
+        )

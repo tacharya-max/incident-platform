@@ -73,17 +73,50 @@ def identify_first_failing_service(
     return candidates[0]
 
 
+def is_within_window(
+    event: Event,
+    incident: Incident,
+    window: timedelta,
+    window_mode: str,
+    max_duration: timedelta,
+) -> bool:
+    if window_mode == "fixed":
+        return event.event_time - incident.started_at <= window
+
+    last_event_time = incident.events[-1].event_time
+
+    within_gap = event.event_time - last_event_time <= window
+
+    within_duration = event.event_time - incident.started_at <= max_duration
+
+    return within_gap and within_duration
+
+
 def correlate_events(
     events: Iterable[Event],
     window_minutes: int = 5,
+    *,
+    window_mode: str = "fixed",
+    max_duration_minutes: int = 30,
 ) -> list[Incident]:
-    if window_minutes <= 0:
-        raise ValueError("Time window must be positive")
+    if type(window_minutes) is not int or window_minutes <= 0:
+        raise ValueError("Time window must be a positive integer")
+
+    if window_mode not in ("fixed", "growing"):
+        raise ValueError("Unsupported window mode")
+
+    if type(max_duration_minutes) is not int or max_duration_minutes <= 0:
+        raise ValueError("Maximum duration must be a positive integer")
+
+    if window_mode == "growing" and max_duration_minutes < window_minutes:
+        raise ValueError("Maximum duration cannot be smaller than time window")
 
     dependencies = load_dependencies()
 
     incidents: list[Incident] = []
+
     window = timedelta(minutes=window_minutes)
+    max_duration = timedelta(minutes=max_duration_minutes)
 
     sorted_events = sorted(
         (event for event in events if is_incident_event(event)),
@@ -106,10 +139,20 @@ def correlate_events(
             if event.environment != incident.environment:
                 continue
 
-            if event.event_time - incident.started_at > window:
+            if not is_within_window(
+                event,
+                incident,
+                window,
+                window_mode,
+                max_duration,
+            ):
                 continue
 
-            reason = find_join_reason(event, incident, dependencies)
+            reason = find_join_reason(
+                event,
+                incident,
+                dependencies,
+            )
 
             if reason is None:
                 continue
@@ -134,6 +177,9 @@ def correlate_events(
             incidents.append(incident)
 
     for incident in incidents:
-        incident.first_service = identify_first_failing_service(incident, dependencies)
+        incident.first_service = identify_first_failing_service(
+            incident,
+            dependencies,
+        )
 
     return incidents

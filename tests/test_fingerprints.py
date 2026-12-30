@@ -84,3 +84,43 @@ def test_event_fingerprint_integration():
 
     assert first.fingerprint == second.fingerprint
     assert first.id != second.id
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("HTTP status 404", "http status status_404"),
+        ("HTTP status 500", "http status status_500"),
+        ("HTTP 503", "http status_503"),
+        ("HTTP status code: 401", "http status code status_401"),
+        ("Payment failed for user 404", "payment failed for user num"),
+    ],
+)
+def test_http_status_normalization(message, expected):
+    assert normalize_message(message) == expected
+
+
+def test_different_http_status_fingerprints():
+    first = generate_fingerprint("gateway", "development", "log", "HTTP status 404")
+
+    second = generate_fingerprint("gateway", "development", "log", "HTTP status 500")
+
+    assert first != second
+
+
+def test_same_http_status_different_user_ids():
+    first = generate_fingerprint(
+        "gateway",
+        "development",
+        "log",
+        "HTTP status 500 for user 101",
+    )
+
+    second = generate_fingerprint(
+        "gateway",
+        "development",
+        "log",
+        "HTTP status 500 for user 205",
+    )
+
+    assert first == second

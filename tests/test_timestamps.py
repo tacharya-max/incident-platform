@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from core.parsers import parse_json_log
+from core.parsers import ParseError, parse_json_log
 from core.timestamps import (
     calculate_time_difference,
     correct_clock_offset,
@@ -98,3 +98,75 @@ def test_parser_timestamp_normalization():
     assert event.received_time.tzinfo == UTC
 
     assert event.original_event_time.isoformat() == ("2026-12-29T15:30:00+05:30")
+
+
+def create_clock_test_log(**overrides):
+    import json
+
+    data = {
+        "service": "payments",
+        "severity": "ERROR",
+        "timestamp": "2026-12-30T10:03:00Z",
+        "received_time": "2026-12-30T10:00:02Z",
+        "message": "Payment failed",
+    }
+
+    data.update(overrides)
+
+    return json.dumps(data)
+
+
+def test_parser_corrects_positive_offset():
+    event = parse_json_log(
+        create_clock_test_log(),
+        clock_offset_seconds=180,
+    )
+
+    assert event.event_time.isoformat() == ("2026-12-30T10:00:00+00:00")
+    assert event.original_event_time.isoformat() == ("2026-12-30T10:03:00+00:00")
+    assert event.clock_skew_detected is True
+
+
+def test_parser_corrects_negative_offset():
+    event = parse_json_log(
+        create_clock_test_log(timestamp="2026-12-30T09:57:00Z"),
+        clock_offset_seconds=-180,
+    )
+
+    assert event.event_time.isoformat() == ("2026-12-30T10:00:00+00:00")
+
+
+def test_suspicious_timestamp_without_known_offset():
+    event = parse_json_log(create_clock_test_log())
+
+    assert event.clock_skew_detected is True
+    assert event.event_time == event.original_event_time
+
+
+def test_late_event_is_not_clock_skew():
+    event = parse_json_log(create_clock_test_log(timestamp="2026-12-30T09:50:00Z"))
+
+    assert event.clock_skew_detected is False
+    assert event.event_time == event.original_event_time
+
+
+def test_untrusted_clock_offset_is_ignored():
+    event = parse_json_log(
+        create_clock_test_log(clock_offset_seconds=999),
+        clock_offset_seconds=180,
+    )
+
+    assert event.clock_offset_seconds == 180
+    assert event.event_time.isoformat() == ("2026-12-30T10:00:00+00:00")
+
+
+@pytest.mark.parametrize(
+    "offset",
+    [None, "180", True, float("nan"), float("inf")],
+)
+def test_invalid_clock_offset(offset):
+    with pytest.raises(ParseError, match="Clock offset"):
+        parse_json_log(
+            create_clock_test_log(),
+            clock_offset_seconds=offset,
+        )

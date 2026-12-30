@@ -1,0 +1,407 @@
+{
+  "split": "development",
+  "total_scenarios": 28,
+  "passed": 28,
+  "failed": 0,
+  "scenario_pass_rate": 100.0,
+  "check_scores": {
+    "incident_count": 100.0,
+    "event_count": 100.0,
+    "first_service": 100.0,
+    "invalid_input": 100.0
+  },
+  "results": [
+    {
+      "scenario_id": "bad_deployment-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "disk_full-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "database",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "bad_deployment-4",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "memory_leak-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "orders",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "slow_database-2",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "database",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "expired_certificate-2",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "users",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "disk_full-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "database",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "expired_certificate-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "users",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "high_traffic-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "gateway",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "stuck_queue-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "email",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "network_loss-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "search",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "memory_leak-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "orders",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "stuck_queue-2",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "email",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "memory_leak-2",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "orders",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "bad_configuration-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "gateway",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "disk_full-4",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "database",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "connection_pool_full-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "slow_database-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "database",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "connection_pool_full-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "network_loss-3",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "search",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "bad_deployment-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "connection_pool_full-4",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "network_loss-2",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "search",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "stuck_queue-4",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "email",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "memory_leak-4",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "orders",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "bad_deployment-2",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "payments",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "stuck_queue-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "email",
+      "rejected_events": 1
+    },
+    {
+      "scenario_id": "expired_certificate-1",
+      "passed": true,
+      "checks": {
+        "incident_count": true,
+        "event_count": true,
+        "first_service": true,
+        "invalid_input": true
+      },
+      "actual_incidents": 1,
+      "actual_events": 63,
+      "actual_first_service": "users",
+      "rejected_events": 1
+    }
+  ]
+}

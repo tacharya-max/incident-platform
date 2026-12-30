@@ -235,3 +235,127 @@ simple without adding external dependencies.
 
 - 29 repair action tests passed.
 - All 214 project tests passed.
+
+### Stage 1 - Correlation Window Comparison
+
+Two correlation window approaches were implemented and tested.
+
+| Approach | Input Events | Incidents |
+|----------|--------------|-----------|
+| Fixed    | 5            | 3         |
+| Growing  | 5            | 1         |
+
+Configuration:
+- Default window: 5 minutes
+- Default mode: fixed
+- Maximum growing window duration: 30 minutes
+
+Design decision:
+- Fixed window provides predictable incident boundaries.
+- Growing window handles continuous related failures.
+- Maximum duration prevents unlimited incident growth.
+- Both approaches remain configurable.
+- Fixed mode remains the default until dataset evaluation.
+
+Limitations:
+- Growing windows may group independent failures.
+- The comparison uses a small synthetic example.
+- Dataset-level grouping accuracy is not yet measured.
+
+Validation:
+- 14 new correlation tests passed.
+- All 37 correlation tests passed.
+- All 264 project tests passed.
+- Ruff linting and formatting checks passed.
+
+### Stage 1 - Fingerprinting Comparison
+
+Compared Regex and Drain3 using 10 sample logs.
+
+| Approach | Patterns |
+|----------|----------|
+| Original Regex | 6 |
+| Drain3 | 6 |
+| Improved Regex | 7 |
+
+Both initial approaches grouped different HTTP status codes
+into the same pattern.
+
+Improved Regex preserves HTTP status codes while normalizing
+dynamic values such as user IDs.
+
+Design decision:
+- Continue using Regex and SHA256.
+- Avoid unnecessary external dependencies.
+- Keep fingerprint generation deterministic and stateless.
+
+Validation:
+- Expected 7 patterns achieved.
+- All 21 fingerprint tests passed.
+- All 271 project tests passed.
+
+Limitations:
+- Comparison performed on 10 sample logs.
+- Not all possible log formats are supported.
+- Dataset-level accuracy evaluation is pending.
+- HTTP status normalization changes existing fingerprints.
+
+### Stage 1 - Health Check Comparison
+
+Implemented fixed-threshold and baseline-based health checks.
+
+Comparison scenario:
+- Current error rate: 4%
+- Current response time: 800 ms
+- Normal error rate: 0.5%
+- Normal response time: 100 ms
+
+| Approach | Result |
+|----------|--------|
+| Fixed threshold | Healthy |
+| Baseline based | Unhealthy |
+
+Design decisions:
+- Keep both approaches configurable.
+- Validate metrics before checking health.
+- Do not assume successful repair means recovery.
+- Verify service health separately after repair.
+
+Validation:
+- 51 health check tests passed.
+- All 322 project tests passed.
+
+Limitations:
+- Baselines are manually configured.
+- Historical baseline calculation is pending.
+- Fresh metric verification is required before incident recovery.
+
+### Stage 1 - Concurrency Comparison
+
+Compared sequential processing, asyncio and multiprocessing.
+
+| Workload | Approach | Execution Time |
+|----------|----------|----------------|
+| I/O - 100 logs | Sequential | 5.0322s |
+| I/O - 100 logs | Asyncio | 0.0553s |
+| CPU - 100000 logs | Sequential | 0.5621s |
+| CPU - 100000 logs | Multiprocessing | 0.1938s |
+
+Results:
+- Asyncio achieved approximately 91x speedup.
+- Multiprocessing achieved approximately 2.9x speedup.
+- Sequential and multiprocessing fingerprints matched.
+
+Design decision:
+- Keep sequential processing for Stage 1.
+- Consider asyncio for asynchronous I/O operations.
+- Consider multiprocessing for CPU-heavy workloads.
+- Avoid unnecessary concurrency complexity.
+
+Limitations:
+- Network waiting was simulated using asyncio.sleep.
+- Results are from a single local benchmark.
+- Real production throughput has not been measured.
+
+Reproduce:
+python -m eval.concurrency_benchmark

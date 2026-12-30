@@ -1,10 +1,14 @@
 import json
+from functools import partial
 from types import GeneratorType
 
 import pytest
 
 from core.event_reader import read_events
-from core.parsers import parse_plain_text_log
+from core.parsers import (
+    parse_log_with_clock_offsets,
+    parse_plain_text_log,
+)
 
 
 def create_log(service="payments"):
@@ -141,3 +145,41 @@ def test_rejected_records_are_preserved(tmp_path):
     records = rejected.read_text(encoding="utf-8").splitlines()
 
     assert len(records) == 2
+
+
+def test_service_wise_clock_correction(tmp_path):
+    source = tmp_path / "events.jsonl"
+    rejected = tmp_path / "rejected.jsonl"
+
+    source.write_text(
+        "\n".join(
+            [
+                create_log("payments"),
+                create_log("orders"),
+                create_log("gateway"),
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    offsets = {
+        "payments": 180,
+        "orders": -120,
+    }
+
+    parser = partial(
+        parse_log_with_clock_offsets,
+        clock_offsets=offsets,
+    )
+
+    events = list(read_events(source, rejected, parser))
+
+    assert len(events) == 3
+
+    assert events[0].event_time.isoformat() == ("2026-12-29T09:57:00+00:00")
+
+    assert events[1].event_time.isoformat() == ("2026-12-29T10:02:00+00:00")
+
+    assert events[2].event_time.isoformat() == ("2026-12-29T10:00:00+00:00")
+
+    assert rejected.read_text(encoding="utf-8") == ""

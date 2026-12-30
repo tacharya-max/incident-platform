@@ -6,6 +6,13 @@ import re
 def normalize_message(message: str) -> str:
     message = message.strip().lower()
 
+    # Preserve HTTP status codes
+    message = re.sub(
+        r"\b(http(?:\s+status)?(?:\s+code)?)[\s:=]+([1-5]\d{2})\b",
+        r"\1 status_\2",
+        message,
+    )
+
     # Replace UUIDs
     message = re.sub(
         r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
@@ -23,9 +30,12 @@ def normalize_message(message: str) -> str:
     )
 
     # Replace standalone numbers
-    message = re.sub(r"\b\d+(?:\.\d+)?\b", "num", message)
+    message = re.sub(
+        r"\b\d+(?:\.\d+)?\b",
+        "num",
+        message,
+    )
 
-    # Remove extra spaces
     return " ".join(message.split())
 
 

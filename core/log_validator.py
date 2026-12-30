@@ -3,11 +3,11 @@ from datetime import datetime
 from core.severity import normalize_severity
 
 
-def validate_log(log):
+def validate_log(log, *, numeric_format=None):
     if not isinstance(log, dict):
         return False
 
-    required_fields = ["timestamp", "service", "level", "message"]
+    required_fields = ["timestamp", "service", "message"]
 
     for field in required_fields:
         if not isinstance(log.get(field), str):
@@ -17,7 +17,10 @@ def validate_log(log):
             return False
 
     try:
-        normalize_severity(log["level"])
+        normalize_severity(
+            log.get("level"),
+            numeric_format=numeric_format,
+        )
 
         timestamp = datetime.fromisoformat(log["timestamp"])
 
